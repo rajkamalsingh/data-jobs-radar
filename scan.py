@@ -120,7 +120,7 @@ def level(title):
 STATES = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split()
 STATE_NAMES = "alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming"
 US_CITY = "san francisco|sf|nyc|bay area|los angeles|chicago|boston|seattle|austin|atlanta|denver|dallas|houston|miami|philadelphia|phoenix|san diego|san jose|palo alto|mountain view|menlo park|sunnyvale|santa clara|santa monica|brooklyn|portland|detroit|minneapolis|nashville|salt lake city|charlotte|pittsburgh|raleigh|plano|bellevue|redmond"
-CLEAR_CODE = re.compile(r",\s*(AK|CT|FL|HI|IA|KS|MI|ND|NH|NJ|NM|NV|NY|OH|OK|OR|RI|TX|UT|VT|WA|WI|WV|WY|DC)\b")  # states whose code is not also a country
+CLEAR_CODE = re.compile(r"(?:,\s*|\s(?=[A-Z]{2}(?:$|\s*[,(])))(AK|CT|FL|HI|IA|KS|MI|ND|NH|NJ|NM|NV|NY|OH|OK|OR|RI|TX|UT|VT|WA|WI|WV|WY|DC)\b")  # states whose code is not also a country
 US_WORD = re.compile(r"\b(united states|usa|u\.s\.a?|%s|%s)(?!\w)|\bamericas\b" % (STATE_NAMES, US_CITY), re.I)
 US_CODE = re.compile(r"(?:^|[\s,(/|;-])(US|%s)(?=$|[\s,)/|;-])" % "|".join(STATES))
 # Two-letter codes that are also countries or provinces are resolved by this list first.
@@ -129,7 +129,8 @@ ELSEWHERE = re.compile(r"\b(canada|india|united kingdom|uk|england|scotland|irel
 
 def region(loc):
     """'us', 'other', or '' when the listing does not say."""
-    parts = [p for p in re.split(r"\s*[;|]\s*|\s+or\s+", loc or "") if p]
+    loc = re.sub(r"\bbeth israel\b", "", loc or "", flags=re.I)       # a hospital name, not the country
+    parts = [p for p in re.split(r"\s*[;|]\s*|\s+or\s+", loc) if p]
     seen = set()
     for p in parts:
         if re.search(r"\b(united states|usa)\b|^georgia$", p.strip(), re.I) or CLEAR_CODE.search(p): seen.add("us")
@@ -473,6 +474,7 @@ def fens():
             seen.add(link[2])
             fresh += 1
             title, kind, place = cells[1], cells[2], ", ".join(x for x in cells[4:6] if x)
+            if re.match(r"https?://\S+$", title): title = f"{kind or 'Position'} at {cells[3] or 'an institution not named'}"
             if NOT_FOR_GRADUATES.search(kind) or NOT_FOR_GRADUATES.search(title): continue
             j = job(link[2], title, place, urllib.parse.urljoin("https://www.fens.org/", html.unescape(link[1])), day(cells[7]), False, day=True)
             j.update(company=cells[3] or "Institution not named", via="FENS", lab_is=science.area(title) or "Neuroscience", deadline=day(cells[6]),
@@ -1019,17 +1021,21 @@ class Sponsors:
             with open(path, newline="", encoding="utf-8") as f:
                 for r in csv.DictReader(f): self.rows[r["key"]] = r
             for k in self.rows: self.first.setdefault(k.split()[0], []).append(k)
+        self.joined = {}                                  # "akunacapital" finds "akuna capital"
+        for k in self.rows:
+            if " " in k: self.joined.setdefault(k.replace(" ", ""), k)
         self.period = next(iter(self.rows.values()))["period"] if self.rows else ""
 
     def find(self, company):
         """{name, n, data, sure}. sure is False when only the start of the name matches."""
         if company not in self.cache:
             key, hit, sure = norm(company), None, True
-            if key in self.rows:
-                hit = self.rows[key]
-            elif len(key) >= 4:
-                near = [self.rows[k] for k in self.first.get(key.split()[0], []) if k.startswith(key + " ")]
-                hit, sure = max(near, key=lambda r: int(r["filings"]), default=None), False
+            key = key if key in self.rows or len(key) < 7 else self.joined.get(key.replace(" ", ""), key)
+            hit = self.rows.get(key)
+            if len(key) >= 4:
+                # Big firms often file under a longer name: a few filings as "Deloitte", thousands as "Deloitte Consulting".
+                near = max((self.rows[k] for k in self.first.get(key.split()[0], []) if k.startswith(key + " ")), key=lambda r: int(r["filings"]), default=None)
+                if near and (not hit or int(near["filings"]) > 10 * int(hit["filings"])): hit, sure = near, False
             self.cache[company] = dict(name=hit["legal_name"], n=int(hit["filings"]), data=int(hit["data_filings"]), sure=sure) if hit else None
         return self.cache[company]
 
@@ -1128,11 +1134,23 @@ def write_site(state, cfg, now, scanned, sponsors=None):
     own = {(norm(j["company"]), j["title"].lower()) for j in out if not j["via"]}
     out = [j for j in out if not j["via"] or (norm(j["company"]), j["title"].lower()) not in own]
     out.sort(key=lambda j: -(j["t"] - (0 if j["exact"] else DAY // 2)))  # day-only times rank below exact ones
+    # One opening posted on two of an employer's sites, or twice on one ("JR00118357" and "JR00118357-2"), is shown once.
+    once, kept = set(), []
+    for j in out:
+        req = re.search(r"_([A-Za-z]{0,5}-?\d{4,}\w*?)(?:-\d{1,2})?$", j["url"].split("?")[0]) if "myworkday" in j["url"] else None
+        key = (j["company"], j["title"].lower(), req[1].lower()) if req else None
+        if key in once: continue
+        if key: once.add(key)
+        kept.append(j)
+    out = kept
     meta = dict(updated=now, companies=sum(1 for b in state["boards"].values() if now - (b.get("ok") or b.get("before", 0)) < 2 * DAY), max_age=cfg["max_age_days"], h1b_period=sponsors.period, funded=bool(funded))
     SITE.mkdir(exist_ok=True)
     shutil.copy(ROOT / "index.html", SITE / "index.html")
     (SITE / ".nojekyll").touch()
     lab = [{**{x: v for x, v in j.items() if x != "lab"}, "role": j["lab"], "level": j["kind"] or science.level(j["title"], j["level"]), "places": science.places(j["loc"], j["region"])} for j in out if j["lab"]]
+    for j in lab:
+        if j["level"] == "Postdoc": j["needs"] = "phd"
+        if j["level"] == "Postdoc" and j["role"] == "PhD positions": j["role"] = "Research & lab"
     data = [{x: v for x, v in j.items() if x not in ("lab", "needs", "fit", "welcome", "deadline", "kind")} for j in out if j["role"] and now - j["t"] <= cfg["max_age_days"] * DAY]
     if (ROOT / "signin.js").exists(): shutil.copy(ROOT / "signin.js", SITE / "signin.js")
     for name, var, jobs in (("jobs.js", "RADAR", data), ("lab.js", "LAB", lab)):

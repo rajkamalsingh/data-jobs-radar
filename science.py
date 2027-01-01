@@ -4,7 +4,7 @@ Edit the words here to widen or narrow what it shows. scan.py uses this file; yo
 """
 import re
 
-PHD_POST = re.compile(r"\bph\.?\s?d\.?\b.{0,60}\b(positions?|students?|studentships?|candidates?|fellow\w*|programme?|admissions?|projects?|opportunit\w+|scholarships?|openings?)\b|\b(positions?|studentships?|student) .{0,30}\bph\.?\s?d\b|^ph\.?\s?d\b|\bdoctoral (student\w*|candidate|researcher|position|fellow\w*|programme?|training)|\bstudentship\b", re.I)
+PHD_POST = re.compile(r"\bph\.?\s?d\.?\b.{0,60}\b(positions?|students?|studentships?|candidates?|fellow\w*|programme?|admissions?|projects?|opportunit\w+|scholarships?|openings?)\b|\b(positions?|studentships?|student) .{0,30}\bph\.?\s?d\b|^ph\.?\s?d\b|(?<!post )(?<!post-)\bdoctoral (student\w*|candidate|researcher|position|fellow\w*|programme?|training)|\bstudentship\b", re.I)
 
 # Clear titles, always kept. The first match names the area.
 AREAS = [
@@ -104,10 +104,10 @@ def level(title, usual):
     """Same levels as the data section, with internships and fellowships on their own."""
     t = title.lower()
     if re.search(r"\b(intern|interns|internship|internships|co-?op)\b", t): return "Internship"
-    if PHD_POST.search(t) and not re.search(r"\bpost-?doc|\bpost-?bac|\bpre-?doc", t): return "PhD position"
+    if PHD_POST.search(t) and not re.search(r"\bpost[-\s]?doc|\bpost-?bac|\bpre-?doc", t): return "PhD position"
     if re.search(r"\bpre-?doc\w*|\bjunior research fellow\b|\bjrf\b", t): return "Fellowship"
     if re.search(r"\b(intern|interns|internship|internships|co-?op|trainee|post-?bac\w*)\b", t): return "Internship"
-    if re.search(r"\bpost-?doc\w*", t): return "Postdoc"
+    if re.search(r"\bpost[-\s]?doc\w*", t): return "Postdoc"
     if re.search(r"\bfellow(ship)?s?\b", t): return "Fellowship"
     if re.search(r"\b(technician|assistant|aide)\b", t) and usual == "Mid / unstated": return "Entry"
     return usual
@@ -126,8 +126,8 @@ def needs(title, text):
     abroad, 'local' if you must already be allowed to work in the country, otherwise ''."""
     if HOME.search(text): return "home"
     if re.search(r"\bph\.?d\.?\b.{0,12}\bintern|\bintern\w*\b.{0,12}\bph\.?d\b", title, re.I): return "student"
-    if PHD_POST.search(title) and not re.search(r"\bpost-?doc|\bintern", title, re.I): return ""
-    if re.search(r"\bpost-?doc", title, re.I): return "phd"
+    if PHD_POST.search(title) and not re.search(r"\bpost[-\s]?doc|\bintern", title, re.I): return ""
+    if re.search(r"\bpost[-\s]?doc", title, re.I): return "phd"
     if STUDENT.search(text) and not GRADUATE_OK.search(text): return "student"
     if PHD.search(text) and not LOWER.search(text): return "phd"
     return "local" if LOCAL.search(text) and not OPEN.search(text) else ""

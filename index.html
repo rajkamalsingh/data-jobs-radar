@@ -102,7 +102,7 @@ const RULED=j=>j.visa==='no'||j.visa==='citizen';
 function visaLine(j){
   const says={yes:'Posting offers visa sponsorship.',no:'Posting says no visa sponsorship.',citizen:'Posting asks for US citizenship or a clearance.',silent:'Posting doesn\'t mention sponsorship.'}[j.visa]||'';
   const d=el('div','visa');
-  if(j.region==='other'||(j.places&&!j.places.includes('us'))){if(j.welcome)d.append(el('b','','Mentions international applicants, visa or relocation help.'));else if(j.visa==='yes'||j.visa==='no')d.append(el('b','',says));return d.childNodes.length?d:null}
+  if(j.region==='other'||(j.places&&j.places.length&&!j.places.includes('us'))){if(j.welcome)d.append(el('b','','Mentions international applicants, visa or relocation help.'));else if(j.visa==='yes'||j.visa==='no')d.append(el('b','',says));return d.childNodes.length?d:null}
 if(says)d.append(el(j.visa==='silent'?'span':'b','',says+' '));
   const h=j.h1b,p=FIELDS[field].data().meta.h1b_period;
   if(h)d.append(`${h.n.toLocaleString()} H-1B filing${h.n===1?'':'s'} in ${p}, ${h.data.toLocaleString()} for data or analyst titles`+(h.sure?'.':` under a similar name: ${h.name}. Check it's the same company.`));
