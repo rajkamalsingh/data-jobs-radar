@@ -56,6 +56,15 @@ if ! git ls-remote --exit-code origin site >/dev/null 2>&1 && [ -f site/state.js
   echo "Your current results uploaded."
 fi
 
+# Put changes to the page itself online now, without waiting for a scan.
+T="$(mktemp -d)"
+if git clone -q --depth 1 -b site "$URL" "$T/page" 2>/dev/null; then
+  for f in index.html signin.js; do if [ -f "$f" ]; then cp "$f" "$T/page/"; fi; done
+  ( cd "$T/page"; git config user.name "jobs-radar"; git config user.email "jobs-radar@localhost"; git add -A
+    if ! git diff --cached --quiet; then git commit -qm "Update the page"; git push -q origin site; echo "Page updated. It goes live in a minute or two."; fi )
+fi
+rm -rf "$T"
+
 PAGE="$(gh api "repos/$REPO/pages" -q .html_url 2>/dev/null)" || PAGE=""
 if [ -z "$PAGE" ]; then
   PAGE="$(gh api -X POST "repos/$REPO/pages" -f "source[branch]=site" -f "source[path]=/" -q .html_url 2>/dev/null)" || PAGE=""
