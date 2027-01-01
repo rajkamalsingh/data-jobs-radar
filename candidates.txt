@@ -1,0 +1,53 @@
+# Career sites to try. discover.py keeps only the ones that answer with real jobs.
+# Format: link, a space, then the name. Add your own lines.
+https://cornell.wd1.myworkdayjobs.com/CornellCareerPage Cornell University
+https://georgetown.wd1.myworkdayjobs.com/Georgetown_Admin_Careers Georgetown University
+https://iastate.wd1.myworkdayjobs.com/IowaStateJobs Iowa State University
+https://uva.wd1.myworkdayjobs.com/UVAJobs University of Virginia
+https://byu.wd1.myworkdayjobs.com/byu-careers Brigham Young University
+https://kansascity.wd1.myworkdayjobs.com/Jobs Kansas City University
+https://uw.wd5.myworkdayjobs.com/UWHires University of Washington
+https://yale.wd5.myworkdayjobs.com/Yale_Careers Yale University
+https://dartmouth.wd1.myworkdayjobs.com/Dartmouth_Careers Dartmouth College
+https://emory.wd1.myworkdayjobs.com/Emory_Careers Emory University
+https://emory.wd5.myworkdayjobs.com/External Emory University
+https://wisconsin.wd1.myworkdayjobs.com/UW_Madison University of Wisconsin-Madison
+https://nyu.wd1.myworkdayjobs.com/External New York University
+https://brandeis.wd5.myworkdayjobs.com/BrandeisStaffCareers Brandeis University
+https://syracuse.wd1.myworkdayjobs.com/External Syracuse University
+https://broadinstitute.wd1.myworkdayjobs.com/broad_institute Broad Institute
+https://alleninstitute.wd5.myworkdayjobs.com/External Allen Institute
+https://hhmi.wd1.myworkdayjobs.com/External Howard Hughes Medical Institute
+https://fredhutch.wd1.myworkdayjobs.com/External Fred Hutchinson Cancer Center
+https://jax.wd5.myworkdayjobs.com/External The Jackson Laboratory
+https://stjude.wd1.myworkdayjobs.com/stjude St. Jude Children's Research Hospital
+https://salk.wd1.myworkdayjobs.com/External Salk Institute
+https://simonsfoundation.wd1.myworkdayjobs.com/simonsfoundationcareers Simons Foundation
+https://urban.wd1.myworkdayjobs.com/urbancareers Urban Institute
+https://massgeneralbrigham.wd1.myworkdayjobs.com/MGBExternal Mass General Brigham
+https://danafarber.wd5.myworkdayjobs.com/External Dana-Farber Cancer Institute
+https://mskcc.wd1.myworkdayjobs.com/External Memorial Sloan Kettering
+https://chop.wd1.myworkdayjobs.com/External Children's Hospital of Philadelphia
+
+# Consulting firms and other large employers. These are best guesses at the address, so some won't answer.
+https://career.globant.com/job/x/1000000 Globant
+https://job-boards.greenhouse.io/credera Credera
+https://job-boards.greenhouse.io/tigeranalytics Tiger Analytics
+https://job-boards.greenhouse.io/mathematica Mathematica
+https://job-boards.greenhouse.io/deshaw D. E. Shaw
+https://jobs.lever.co/tigeranalytics Tiger Analytics
+https://jobs.lever.co/latentview LatentView Analytics
+https://slalom.wd1.myworkdayjobs.com/Slalom Slalom
+https://perficient.wd1.myworkdayjobs.com/Careers Perficient
+https://cgi.wd3.myworkdayjobs.com/External CGI
+https://alvarezandmarsal.wd1.myworkdayjobs.com/Careers Alvarez & Marsal
+https://kpmgus.wd5.myworkdayjobs.com/External KPMG
+https://disney.wd5.myworkdayjobs.com/disneycareer Disney
+https://mitre.wd5.myworkdayjobs.com/MITRE MITRE
+https://americanredcross.wd1.myworkdayjobs.com/American_Red_Cross_Careers American Red Cross
+https://progressive.wd5.myworkdayjobs.com/PGR_Careers Progressive
+https://newyorklife.wd1.myworkdayjobs.com/Careers New York Life
+https://hcmportal.wd5.myworkdayjobs.com/Search UPS
+https://aa.wd1.myworkdayjobs.com/External American Airlines
+https://moodys.wd5.myworkdayjobs.com/Careers Moody's
+https://eluq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001 Kroger

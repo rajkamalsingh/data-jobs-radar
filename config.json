@@ -1,0 +1,22 @@
+{
+  "max_age_days": 14,
+  "lab_max_age_days": 60,
+  "workday_every_minutes": 50,
+  "workers": 32,
+  "max_descriptions_per_scan": 6000,
+  "scan_minutes": 16,
+  "description_minutes": 10,
+  "platforms_off": ["smartrecruiters"],
+  "alert_roles": ["Data Analyst", "Data Engineer", "Data Scientist", "Analytics Engineer", "BI", "ML / AI", "Data Platform & Governance", "Forward Deployed Engineer", "Project / Program Manager", "Researcher", "Analyst", "Manager, data-heavy", "Consultant / Architect"],
+  "alert_us_only": true,
+  "alert_max_age_hours": 3,
+  "alert_skip_no_sponsorship": true,
+  "exclude_title_words": ["intern", "internship", "co-op", "working student"],
+  "exclude_company_words": [
+    "staffing", "recruiting", "recruitment", "recruiters", "talent solutions", "robert half", "randstad", "insight global",
+    "teksystems", "aerotek", "allegis", "kforce", "adecco", "manpower", "experis", "kelly services",
+    "apex systems", "cybercoders", "jobot", "motion recruitment", "akkodis", "collabera", "jobgether", "crossover",
+    "lensa", "dice", "revature", "synergisticit", "hays", "michael page", "beacon hill", "judge group",
+    "mastech"
+  ]
+}

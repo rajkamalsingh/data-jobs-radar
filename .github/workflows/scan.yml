@@ -1,0 +1,38 @@
+name: Scan job boards
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scan
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore what earlier scans saw
+        run: |
+          mkdir -p site
+          if git ls-remote --exit-code origin site >/dev/null; then
+            git fetch --depth 1 origin site
+            git show FETCH_HEAD:state.json > site/state.json
+          fi
+      - name: Scan
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python scan.py
+      - name: Publish the page
+        run: |
+          cd site
+          git init -q -b site
+          git config user.name "jobs-radar"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Scan $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" site
