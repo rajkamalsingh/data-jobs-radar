@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Data jobs, newest first</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f5f8f9;--ink:#1a2b34;--soft:#566871;--line:#d3dde1;--pen:#2438c9;--mark:#ffe94a;--mark-ink:#1a2b34;--field:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#15232b;--ink:#e6eef1;--soft:#9db0b9;--line:#2e414b;--pen:#a9b6ff;--mark:#f2d92e;--field:#1d2e37}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:34px;font-stretch:80%;font-weight:700;line-height:1.1;margin:0 0 6px}
+#status{color:var(--soft);margin:0 0 20px;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin:0 0 22px}
+.tabs{display:flex;gap:22px}.tabs a{color:var(--soft);text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}.tabs a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--pen)}
+#account{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--soft);font-size:15px}#account button{background:none;border:1px solid var(--line);border-radius:4px;padding:6px 11px;min-height:36px;cursor:pointer;color:var(--ink)}
+.stale{color:var(--ink)!important;font-weight:600}
+form{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+input,select,button{font:inherit;color:inherit}
+input[type=search],select{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:42px}
+input[type=search]{flex:1 1 220px;min-width:0}
+label.check{display:flex;align-items:center;gap:7px;min-height:42px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:104px 1fr auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.age{font-stretch:80%;font-weight:700;font-size:19px;line-height:1.3;font-variant-numeric:tabular-nums}
+.age span{padding:1px 7px;margin-left:-7px;border-radius:2px}
+.hot .age span{background:var(--mark);color:var(--mark-ink)}
+.old .age{color:var(--soft);font-weight:500}
+.title{font-size:18px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.title:hover{color:var(--pen);text-decoration-color:currentColor}
+.opened .title{color:var(--soft)}
+.where{margin-top:2px;overflow-wrap:anywhere}
+.extra{color:var(--soft);font-size:14.5px;display:flex;flex-wrap:wrap;gap:0 16px}
+.due{margin-top:2px;font-weight:500}.due.soon{font-weight:700}.fit{margin-top:2px;font-size:14.5px}[hidden]{display:none!important}
+.visa{font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}.visa b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.acts button,#more{background:none;border:1px solid var(--line);border-radius:4px;padding:7px 11px;min-height:38px;cursor:pointer}
+.acts button:hover,#more:hover{border-color:var(--ink)}
+.acts .on{background:var(--pen);border-color:var(--pen);color:var(--bg)}
+#more{margin-top:20px}
+#empty{padding:36px 0;max-width:60ch}
+@media(max-width:640px){li{grid-template-columns:1fr auto}.age{grid-column:1;grid-row:1}.acts{grid-column:1/-1;grid-row:3;justify-content:flex-start;margin-top:6px}.main{grid-column:1/-1}select{flex:1 1 40%;min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><nav class="tabs" aria-label="Field"><a href="#data" id="tab-data">Data</a><a href="#lab" id="tab-lab">Neuroscience and lab</a></nav><div id="account" hidden></div></div>
+<h1 id="head">Data jobs, newest first</h1>
+<p id="status" aria-live="polite">Loading jobs</p>
+<form onsubmit="return false">
+<input type="search" id="q" placeholder="Title, company or city" aria-label="Search title, company or city">
+<select id="role" aria-label="Role"><option value="">All roles</option></select>
+<select id="sector" aria-label="Employer type"><option value="">All employers</option><option value="education">Universities and colleges</option><option value="startup">Startups</option><optgroup id="stages" label="Recently funded, by size of last raise"><option value="f:">Any funded startup</option><option value="f:Pre-seed">Pre-seed size (under $1.5M)</option><option value="f:Seed">Seed size ($1.5M to $6M)</option><option value="f:Series A">Series A size ($6M to $25M)</option><option value="f:Series B">Series B size ($25M to $60M)</option><option value="f:Series C or later">Series C size or more ($60M+)</option></optgroup></select>
+<select id="level" aria-label="Level"><option value="">Any level</option><option value="junior" class="lab">PhD, internship and junior</option><option class="lab">PhD position</option><option class="lab">Internship</option><option class="lab">Fellowship</option><option>Entry</option><option>Mid / unstated</option><option>Senior+</option><option>Manager+</option><option class="lab">Postdoc</option></select>
+<select id="region" aria-label="Place"><option value="us">United States</option><option value="other">Outside the US</option><option value="">Anywhere</option><option value="p:europe" class="lab">Europe</option><option value="p:uk" class="lab">United Kingdom</option><option value="p:canada" class="lab">Canada</option><option value="p:gulf" class="lab">Gulf and Middle East</option><option value="p:india" class="lab">India</option></select>
+<select id="sort" class="lab" aria-label="Order"><option value="fit">Best match first</option><option value="new">Newest first</option><option value="soon">Closing soonest</option></select>
+<select id="age" aria-label="Posted"><option value="3">Last 3 hours</option><option value="24">Last 24 hours</option><option value="72">Last 3 days</option><option value="336">Last 2 weeks</option><option value="9999">All open jobs</option></select>
+<select id="visa" aria-label="Visa sponsorship"><option value="notno">Hide jobs that rule out sponsorship</option><option value="record">Company has H-1B filings</option><option value="yes">Posting offers sponsorship</option><option value="">Any visa policy</option></select>
+<select id="mine" aria-label="My list"><option value="todo">Not applied yet</option><option value="saved">Saved</option><option value="applied">Applied</option><option value="hidden">Hidden</option></select>
+<label class="check"><input type="checkbox" id="remote">Remote only</label>
+<label class="check lab" title="Hides jobs for current students only, jobs that need a finished PhD, jobs closed to people from abroad, and jobs that ask for existing work rights"><input type="checkbox" id="graduate">Hide jobs that rule out a master's graduate from abroad</label>
+<label class="check"><input type="checkbox" id="norepost">Skip reposts</label>
+</form>
+<ul id="list"></ul>
+<p id="empty" hidden></p>
+<button id="more" hidden>Show 100 more</button>
+</div>
+<script src="jobs.js"></script>
+<script src="lab.js"></script>
+<script src="signin.js"></script>
+<script>
+const $=id=>document.getElementById(id), IDS=['q','role','sector','level','region','age','visa','mine','remote','norepost','graduate','sort'];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const FIELDS={data:{head:'Data jobs, newest first',filters:'radar-filters',start:{age:'72',norepost:true},data:()=>window.RADAR,noun:'jobs'},
+  lab:{head:'Neuroscience, lab and PhD positions',filters:'radar-filters-lab2',start:{age:'9999',level:'junior',visa:'notno',region:'',sort:'fit',graduate:true},data:()=>window.LAB,noun:'neuroscience, lab and PhD positions'}};
+let field=location.hash==='#lab'||location.hash!=='#data'&&load('radar-field','data')==='lab'?'lab':'data';
+let user=null, marks=load('radar-marks',{}), limit=100, push=()=>{};
+const markKey=()=>user?'radar-marks:'+user.uid:'radar-marks';
+const now=()=>Date.now()/1000;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function ago(j){
+  const s=Math.max(0,now()-j.t);
+  if(!j.exact&&s<86400)return 'Today';
+  if(s<3600)return Math.max(1,Math.floor(s/60))+' min';
+  if(s<172800&&j.exact)return Math.floor(s/3600)+' hr';
+  const d=Math.floor(s/86400);return d+(d===1?' day':' days');
+}
+const money=a=>a>=1e6?'$'+(a/1e6).toFixed(a<1e7?1:0)+'M':'$'+Math.round(a/1e3)+'K';
+const inSector=(j,s)=>!s||(s.startsWith('f:')?!!j.fund&&(s==='f:'||j.fund.s===s.slice(2)):j.sector===s||(s==='startup'&&!!j.fund));
+// Saved and applied jobs keep their details, so they stay on your list after the posting closes.
+function put(j,m){
+  if(m)marks[j.id]={m,t:Math.round(now()),f:field,...(m==='saved'||m==='applied'?{title:j.title,company:j.company,loc:j.loc||'',url:j.url}:{})};else delete marks[j.id];
+  save(markKey(),marks);push(j.id,marks[j.id]);
+}
+function setMark(j,m){put(j,marks[j.id]?.m===m?null:m);draw()}
+const RULED=j=>j.visa==='no'||j.visa==='citizen';
+function visaLine(j){
+  const says={yes:'Posting offers visa sponsorship.',no:'Posting says no visa sponsorship.',citizen:'Posting asks for US citizenship or a clearance.',silent:'Posting doesn\'t mention sponsorship.'}[j.visa]||'';
+  const d=el('div','visa');
+  if(j.region==='other'||(j.places&&j.places.length&&!j.places.includes('us'))){if(j.welcome)d.append(el('b','','Mentions international applicants, visa or relocation help.'));else if(j.visa==='yes'||j.visa==='no')d.append(el('b','',says));return d.childNodes.length?d:null}
+if(says)d.append(el(j.visa==='silent'?'span':'b','',says+' '));
+  const h=j.h1b,p=FIELDS[field].data().meta.h1b_period;
+  if(h)d.append(`${h.n.toLocaleString()} H-1B filing${h.n===1?'':'s'} in ${p}, ${h.data.toLocaleString()} for data or analyst titles`+(h.sure?'.':` under a similar name: ${h.name}. Check it's the same company.`));
+  else if(p)d.append(`No H-1B filings found under this name in ${p}.`);
+  if(j.sector==='education')d.append(' Universities are usually exempt from the H-1B lottery.');
+  return d.childNodes.length?d:null;
+}
+function row(j){
+  const age=now()-j.t, li=el('li',(j.exact&&age<10800?'hot':age>86400?'old':'')+(marks[j.id]?.m==='opened'?' opened':''));
+  const a=el('div','age');const s=el('span','',ago(j));s.title=j.exact?'Posted '+new Date(j.t*1000).toLocaleString():'This company only gives the day, not the hour';a.append(s);
+  const main=el('div','main'),link=el('a','title',j.title);
+  if(/^https?:\/\//.test(j.url))link.href=j.url;link.target='_blank';link.rel=j.via?'noopener':'noopener noreferrer';
+  link.onclick=()=>{if(!marks[j.id]){put(j,'opened');li.classList.add('opened')}};
+  const x=el('div','extra');[j.closed?'No longer listed':'',j.role,j.pay,j.remote?'Remote':'',j.via?'From '+j.via:'',j.fund?`Raised ${money(j.fund.a)}, ${j.fund.d}`:'',j.needs==='student'?'Asks for a current student':j.needs==='phd'?'Asks for a PhD':j.needs==='home'?'Closed to applicants from abroad':j.needs==='local'?'Asks for existing work rights':'',j.repost?'Reposted, seen before':''].filter(Boolean).forEach(t=>x.append(el('span','',t)));
+  main.append(link,el('div','where',j.company+(j.loc?', '+j.loc:'')));
+  if(j.deadline){const n=Math.ceil((j.deadline+86400-now())/86400),w=new Date(j.deadline*1000).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});main.append(el('div','due'+(n<=14?' soon':''),`Apply by ${w}`+(n<=1?' (last day)':n<=14?` (${n} days left)`:'')))}
+  if(j.fit&&j.fit[1].length)main.append(el('div','fit','Matches: '+j.fit[1].join(', ')));
+  main.append(x);
+  const v=visaLine(j);if(v)main.append(v);
+  const acts=el('div','acts');
+  for(const [m,t] of [['saved','Save'],['applied','Applied'],['hidden','Hide']]){const on=marks[j.id]?.m===m,b=el('button',on?'on':'',t);b.type='button';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',t+': '+j.title+' at '+j.company);b.onclick=()=>setMark(j,m);acts.append(b)}
+  li.append(a,main,acts);return li;
+}
+function draw(){
+  const F=FIELDS[field],R=F.data(),list=$('list');
+  if(!R){$('status').textContent='No jobs loaded yet. Run "python3 scan.py", then open site/index.html.';return}
+  const f={};IDS.forEach(i=>f[i]=$(i).type==='checkbox'?$(i).checked:$(i).value);save(F.filters,f);
+  const words=f.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const listed=new Set(f.mine==='saved'||f.mine==='applied'?R.jobs.map(j=>j.id):[]);
+  const gone=listed.size||f.mine==='saved'||f.mine==='applied'?Object.entries(marks).filter(([id,k])=>k.m===f.mine&&k.title&&(k.f||'data')===field&&!listed.has(id)).map(([id,k])=>({id,...k,t:k.t,closed:true,level:'',region:'',role:''})):[];
+  const junior=['PhD position','Internship','Fellowship','Entry','Mid / unstated'];
+  const hits=R.jobs.concat(gone).filter(j=>{
+    if(j.closed)return words.every(w=>(j.title+' '+j.company+' '+j.loc).toLowerCase().includes(w));
+    const m=marks[j.id]?.m,h=(j.title+' '+j.company+' '+j.loc).toLowerCase();
+    return (f.mine==='todo'?m!=='applied'&&m!=='hidden':m===f.mine)&&(!f.role||j.role===f.role)&&inSector(j,f.sector)&&(!f.level||(f.level==='junior'?junior.includes(j.level):j.level===f.level))&&(field!=='lab'||!f.graduate||!j.needs)
+      &&(!f.region||(f.region.startsWith('p:')?(j.places||[]).includes(f.region.slice(2)):j.region===f.region||(f.region==='us'&&!j.region)))&&(f.mine!=='todo'||now()-j.t<f.age*3600&&(j.exact||f.age>=24))&&(!f.remote||j.remote)&&(f.visa===''||(f.visa==='yes'?j.visa==='yes':!RULED(j)&&(f.visa!=='record'||!!j.h1b)))&&(!f.norepost||!j.repost)&&words.every(w=>h.includes(w));
+  });
+  const score=j=>j.fit?j.fit[0]:0;
+  if(field==='lab'&&f.sort==='fit')hits.sort((a,b)=>score(b)-score(a)||b.t-a.t);
+  if(field==='lab'&&f.sort==='soon')hits.sort((a,b)=>(a.deadline||9e9)-(b.deadline||9e9)||score(b)-score(a));
+  list.replaceChildren(...hits.slice(0,limit).map(row));
+  $('more').hidden=hits.length<=limit;
+  $('empty').hidden=hits.length>0;
+  $('empty').textContent=f.mine==='todo'?'No jobs match these filters. Try a longer time range or fewer filters.':'Nothing here yet. Use the buttons beside a job to add it.';
+  const mins=Math.round((now()-R.meta.updated)/60),stale=mins>180;
+  $('status').className=stale?'stale':'';
+  $('status').textContent=`${hits.length.toLocaleString()} ${F.noun} from ${R.meta.companies.toLocaleString()} company career boards. Last checked ${mins<2?'just now':mins<120?mins+' minutes ago':Math.round(mins/60)+' hours ago'}.`+(stale?' The scanner may have stopped.':'');
+}
+const extras=[...document.querySelectorAll('option.lab')].map(o=>({o,box:o.parentNode,next:o.nextSibling}));
+function show(which){
+  field=which;save('radar-field',field);limit=100;
+  const F=FIELDS[field],R=F.data(),kept=load(F.filters,F.start);
+  document.title=$('head').textContent=F.head;
+  for(const k in FIELDS)$('tab-'+k).toggleAttribute('aria-current',k===field);
+  document.querySelectorAll('label.lab,select.lab').forEach(e=>e.hidden=field!=='lab');
+  extras.forEach(x=>x.o.remove());if(field==='lab')[...extras].reverse().forEach(({o,box,next})=>box.insertBefore(o,next));
+  $('role').replaceChildren(new Option('All roles',''),...(R?[...new Set(R.jobs.map(j=>j.role))].sort():[]).map(r=>new Option(r,r)));
+  $('q').value='';
+  IDS.forEach(i=>{const e=$(i);if(e.type==='checkbox')e.checked=!!kept[i];else if(e.tagName==='SELECT'){const d=e.querySelector('option[selected]')||e.options[0];e.value=i in kept?kept[i]:d.value;if(e.selectedIndex<0)e.value=d.value}else e.value=kept[i]||''});
+  draw();
+}
+addEventListener('hashchange',()=>show(location.hash==='#lab'?'lab':'data'));
+if(window.RADAR&&!RADAR.meta.h1b_period)document.querySelector('#visa option[value=record]').remove();
+if(window.RADAR&&!RADAR.meta.funded)$('stages').remove();
+IDS.forEach(i=>$(i).addEventListener('input',()=>{limit=100;draw()}));
+$('more').onclick=()=>{limit+=100;draw()};
+show(field);
+setInterval(()=>{if(document.activeElement?.closest?.('.acts'))return;const s=document.createElement('script');s.src=(field==='lab'?'lab.js?':'jobs.js?')+Date.now();s.onload=()=>{draw();s.remove()};s.onerror=()=>s.remove();document.head.append(s)},300000);
+
+// ---------- accounts (only when signin.js is filled in) ----------
+const LIB='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+async function accounts(){
+  const cfg=window.SIGNIN,box=$('account');
+  if(!cfg||!cfg.apiKey||!cfg.projectId)return;
+  box.hidden=false;
+  if(!/^https?:$/.test(location.protocol)){box.textContent='Sign-in works on the web address, not on the file opened from your computer.';return}
+  const say=(text,label,act)=>{const b=el('button','',label);b.type='button';b.onclick=act;box.replaceChildren(...(text?[el('span','',text)]:[]),b)};
+  let A,D;
+  try{[{initializeApp:A},D,window.FA]=await Promise.all(['app','firestore','auth'].map(n=>import(LIB+n+'.js')))}catch{box.textContent='Sign-in could not load. Your marks are kept in this browser.';return}
+  const app=A(cfg),auth=FA.getAuth(app),db=D.getFirestore(app);
+  const fail=()=>say('Your last change was not saved to your account.','Try again',()=>location.reload());
+  const signIn=()=>FA.signInWithPopup(auth,new FA.GoogleAuthProvider()).catch(e=>{if(!/popup-closed|cancelled/.test(e.code||''))say('Sign-in did not work ('+(e.code||'unknown error')+').','Try again',signIn)});
+  let stop=()=>{};
+  FA.onAuthStateChanged(auth,async u=>{
+    stop();stop=()=>{};push=()=>{};
+    user=u;marks=load(markKey(),{});draw();
+    if(!u){say('Marks are kept in this browser.','Sign in with Google',signIn);return}
+    say(u.displayName||u.email||'Signed in','Sign out',()=>FA.signOut(auth));
+    const ref=D.doc(db,'users',u.uid),write=(change)=>D.setDoc(ref,{marks:change},{merge:true}).catch(fail);
+    push=(id,mark)=>write({[id]:mark||D.deleteField()});
+    const mine=load('radar-marks',{}),n=Object.keys(mine).length;
+    if(n&&confirm(`This browser has ${n} job mark${n===1?'':'s'} made before signing in. Add ${n===1?'it':'them'} to ${u.displayName||u.email}'s account?`)){save('radar-marks',{});marks={...mine,...marks};save(markKey(),marks);await write(mine)}
+    stop=D.onSnapshot(ref,snap=>{
+      if(snap.metadata.hasPendingWrites)return;
+      marks=(snap.data()||{}).marks||{};
+      const old={};for(const id in marks)if((marks[id].m==='opened'||marks[id].m==='hidden')&&now()-marks[id].t>100*86400){old[id]=D.deleteField();delete marks[id]}
+      if(Object.keys(old).length)write(old);
+      save(markKey(),marks);draw();
+    },fail);
+  });
+}
+accounts();
+</script>
+</body>
+</html>
